@@ -22,6 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check for unreleased changelog entries
+        run: |
+          count=$(ls .changes/unreleased/ | grep -cv '.gitkeep')
+          if [ "$count" -eq 0 ]; then
+            echo "No changelog entries found. Run 'changie new' to add one, or add the 'Skip Changelog' label to this PR."
+            exit 1
+          fi
+
       - name: Validate changelog entries
         uses: miniscruff/changie-action@v2
         with:
