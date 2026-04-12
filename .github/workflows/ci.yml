@@ -11,6 +11,22 @@ env:
   SQL_PARSER_EX_BUILD: "1"
 
 jobs:
+  changelog:
+    name: Changelog check
+    runs-on: ubuntu-22.04
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for unreleased changelog entry
+        run: |
+          count=$(find .changes/unreleased -name "*.yaml" | wc -l)
+          if [ "$count" -eq 0 ]; then
+            echo "No changelog entry found. Please run 'changie new' to add one."
+            exit 1
+          fi
+
   test:
     name: Test (Elixir ${{ matrix.elixir }} / OTP ${{ matrix.otp }})
     runs-on: ubuntu-22.04
