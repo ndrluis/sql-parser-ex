@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, reopened, synchronize, labeled, unlabeled]
 
 env:
   MIX_ENV: test
@@ -14,7 +15,9 @@ jobs:
   changelog:
     name: Changelog check
     runs-on: ubuntu-22.04
-    if: github.event_name == 'pull_request'
+    if: >
+      github.event_name == 'pull_request' &&
+      !contains(github.event.pull_request.labels.*.name, 'Skip Changelog')
 
     steps:
       - uses: actions/checkout@v4
