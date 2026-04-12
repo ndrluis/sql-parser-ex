@@ -1,0 +1,19 @@
+[package]
+name = "sql_parser_ex"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "sql_parser_ex"
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+rustler = { version = "0.37", features = ["derive"] }
+sqlparser = { version = "0.61", features = ["serde", "visitor"] }
+serde_json = "1.0"
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1

@@ -1,0 +1,26 @@
+changesDir: .changes
+unreleasedDir: unreleased
+headerPath: .changes/header.tpl
+changelogPath: CHANGELOG.md
+versionExt: md
+versionFormat: "## {{.Version}} - {{.Date}}"
+kindFormat: "### {{.Kind}}"
+changeFormat: "* {{.Body}}"
+kinds:
+  - label: Added
+    semver: minor
+  - label: Changed
+    semver: minor
+  - label: Deprecated
+    semver: minor
+  - label: Removed
+    semver: major
+  - label: Fixed
+    semver: patch
+  - label: Security
+    semver: patch
+newlines:
+  afterChangelog: 1
+  afterKind: 1
+  afterVersion: 1
+  beforeKind: 1
