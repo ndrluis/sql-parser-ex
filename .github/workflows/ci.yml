@@ -87,6 +87,7 @@ jobs:
       - run: mix format --check-formatted
       - run: mix rust.fmt
       - run: mix rust.lint
-      - run: cargo test --manifest-path=native/sql_parser_ex/Cargo.toml
+      # Rustler 0.39 resolves enif_* symbols in the BEAM on Linux, not a standalone test binary.
+      - run: cargo build --locked --manifest-path=native/sql_parser_ex/Cargo.toml --features nif_version_2_16
       - run: mix compile --warnings-as-errors
       - run: mix test
