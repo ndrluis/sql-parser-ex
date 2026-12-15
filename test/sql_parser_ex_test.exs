@@ -83,6 +83,12 @@ defmodule SqlParserExTest do
       assert {:ok, _reparsed} = SqlParserEx.parse(reconstructed)
     end
 
+    test "preserves negated membership and explicit null ordering" do
+      sql = "SELECT id FROM users WHERE id NOT IN (1, 2) ORDER BY id DESC NULLS LAST"
+      assert {:ok, ast} = SqlParserEx.parse(sql)
+      assert {:ok, ^sql} = SqlParserEx.to_sql(ast)
+    end
+
     test "round-trips postgres-specific syntax" do
       assert {:ok, ast} = SqlParserEx.parse("SELECT $1::int", dialect: :postgres)
       assert {:ok, sql} = SqlParserEx.to_sql(ast, dialect: :postgres)
