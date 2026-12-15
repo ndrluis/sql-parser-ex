@@ -1,7 +1,7 @@
 defmodule SqlParserEx.MixProject do
   use Mix.Project
 
-  @version "0.1.0"
+  @version "0.2.0"
   @github_url "https://github.com/ndrluis/sql-parser-ex"
 
   def project do
@@ -55,7 +55,19 @@ defmodule SqlParserEx.MixProject do
       maintainers: ["Andre Anastacio"],
       licenses: ["Apache-2.0"],
       links: %{"GitHub" => @github_url},
-      files: ~w(lib native mix.exs README.md LICENSE .formatter.exs checksum-*.exs)
+      files: ~w(
+        lib
+        native/sql_parser_ex/.cargo/config.toml
+        native/sql_parser_ex/src
+        native/sql_parser_ex/Cargo.toml
+        native/sql_parser_ex/Cargo.lock
+        mix.exs
+        README.md
+        CHANGELOG.md
+        LICENSE
+        .formatter.exs
+        checksum-Elixir.SqlParserEx.Native.exs
+      )
     ]
   end
 

@@ -31,29 +31,32 @@ This opens an interactive prompt to select the kind (Added, Fixed, etc.) and des
         ```
         changie merge
         ```
-    1. Commit `mix.exs`, `CHANGELOG.md`, and the generated `.changes/v{version}.md`.
+    1. Update the installation examples in `README.md`. Commit `mix.exs`, `README.md`, `CHANGELOG.md`, the generated `.changes/v{version}.md` and the removal of the batched fragments.
+    1. Run **Precompile NIFs** on the PR branch using **Run workflow**. It builds both NIF versions for every target and tests the unpacked Hex package with the resulting binaries. Branch runs do not publish anything.
 
-1. Merge the PR.
+1. Merge the PR after the checks pass. Wait for CI and **Precompile NIFs** on `main` to pass. Check out that exact commit and confirm you have Hex publish access with `mix hex.user whoami`.
 
-1. Push the tag. This will trigger the "Build precompiled NIFs" GitHub Action and automatically create a GitHub release with the compiled artifacts:
+1. Push the tag matching `@version` in `mix.exs`. **Precompile NIFs** creates a GitHub release only after verifying the package:
     ```
     git tag v{version} && git push origin v{version}
     ```
 
-1. Wait for the "Build precompiled NIFs" workflow to complete.
+1. Wait for the tag workflow to complete. Check that the GitHub release has 20 archives (10 targets × 2 NIF versions).
 
 1. Generate the artifact checksums.
 
-    1. Ensure you have the latest version of `main` (post PR merge).
-    1. Remove any intermediate builds:
+    1. Work from a clean checkout of the release tag. Download all artifacts and generate the checksum file for Hex:
         ```
-        rm -rf native/sql_parser_ex/target
+        mix deps.get
+        SQL_PARSER_EX_BUILD=1 mix rustler_precompiled.download SqlParserEx.Native --all --print
         ```
-    1. Download all the artifacts and generate the checksums:
+    1. Inspect the package and test the installation using a fresh cache. Do not set `SQL_PARSER_EX_BUILD` for the consumer test. It must download the matching archive from the GitHub release.
         ```
-        SQL_PARSER_EX_BUILD=true RUSTLER_PRECOMPILED_GITHUB_TOKEN=<your-github-token> \
-          mix rustler_precompiled.download SqlParserEx.Native --all --print
+        mix hex.build --unpack --output tmp/package
+        RUSTLER_PRECOMPILED_GLOBAL_CACHE_PATH="$(mktemp -d)" elixir scripts/verify_release.exs tmp/package
+        mix hex.publish --dry-run
         ```
+        Stop if any check fails. The package must contain the generated checksums and no Rust build output.
 
 1. Paste the checksums into the release description on GitHub.
 
@@ -65,7 +68,7 @@ This opens an interactive prompt to select the kind (Added, Fixed, etc.) and des
 
     1. Double check the dependencies and files.
     1. Enter "Y" to confirm.
-    1. Discard the auto-generated `checksum-*.exs` file (do not commit it).
+    1. Discard the local changes to `checksum-Elixir.SqlParserEx.Native.exs` only after publishing. The generated checksums belong in the Hex package, not in Git.
 
 1. Bump the version in `mix.exs` and add the `-dev` flag.
 
