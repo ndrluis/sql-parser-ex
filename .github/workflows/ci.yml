@@ -21,12 +21,19 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
 
-      - name: Check for unreleased changelog entries
+      - name: Check for changelog entries or a new release
+        id: changelog
         run: |
-          count=$(ls .changes/unreleased/ | grep -cv '.gitkeep')
-          if [ "$count" -eq 0 ]; then
-            echo "No changelog entries found. Run 'changie new' to add one, or add the 'Skip Changelog' label to this PR."
+          version=$(sed -n 's/^  @version "\(.*\)"/\1/p' mix.exs)
+          if compgen -G '.changes/unreleased/*.yaml' > /dev/null; then
+            echo "args=batch --dry-run 999.999.999" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only --diff-filter=A HEAD^1 HEAD -- ".changes/v${version}.md" | grep -q .; then
+            echo "args=merge" >> "$GITHUB_OUTPUT"
+          else
+            echo "Run 'changie new' or add the 'Skip Changelog' label to this PR."
             exit 1
           fi
 
@@ -34,7 +41,11 @@ jobs:
         uses: miniscruff/changie-action@3223cb29b92a0972dedc864ace3da01e04780ae4 # v3
         with:
           version: v1.27.0
-          args: batch --dry-run 999.999.999
+          args: ${{ steps.changelog.outputs.args }}
+
+      - name: Check that the release changelog is up to date
+        if: steps.changelog.outputs.args == 'merge'
+        run: git diff --exit-code -- CHANGELOG.md
 
   test:
     name: Test (Elixir ${{ matrix.elixir }} / OTP ${{ matrix.otp }})

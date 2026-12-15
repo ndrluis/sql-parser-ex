@@ -15,10 +15,16 @@ Requires Elixir 1.18 or later in the 1.x series. CI tests the following combinat
 ```elixir
 def deps do
   [
-    {:sql_parser_ex, "~> 0.1"}
+    {:sql_parser_ex, "~> 0.2.0"}
   ]
 end
 ```
+
+### Upgrading from 0.1
+
+Elixir 1.16 and 1.17 are no longer supported. Reparse saved SQL before using
+`to_sql/2` with the new AST format. For example, `ORDER BY id DESC` now has
+`"sort": "Desc"` instead of `"asc": false` in the ordering options.
 
 ## Usage
 
@@ -309,13 +315,13 @@ SQL_PARSER_EX_BUILD=1 mix deps.get
 SQL_PARSER_EX_BUILD=1 mix compile
 ```
 
-> **Note for consumers**: When forcing a local build, you must also add `{:rustler, "~> 0.37"}` to your own `deps/0`, as it is an optional dependency of this library:
+> **Note for consumers**: When forcing a local build, add the optional `:rustler` dependency to your own `deps/0`:
 >
 > ```elixir
 > def deps do
 >   [
->     {:sql_parser_ex, "~> 0.1"},
->     {:rustler, "~> 0.37"}   # only needed when SQL_PARSER_EX_BUILD=1
+>     {:sql_parser_ex, "~> 0.2.0"},
+>     {:rustler, "~> 0.38"}   # only needed when SQL_PARSER_EX_BUILD=1
 >   ]
 > end
 > ```
