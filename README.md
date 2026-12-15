@@ -1,6 +1,6 @@
 # SqlParserEx
 
-An Elixir library wrapping the Apache DataFusion SQL parser ([`sqlparser` Rust crate v0.61](https://crates.io/crates/sqlparser)) via Rustler NIFs. Precompiled binaries are provided — no Rust toolchain required for end users.
+An Elixir library wrapping the Apache DataFusion SQL parser ([`sqlparser` Rust crate v0.64.0](https://crates.io/crates/sqlparser/0.64.0)) via Rustler NIFs. Precompiled binaries are provided — no Rust toolchain required for end users.
 
 ## Installation
 
@@ -33,7 +33,7 @@ SqlParserEx.dialects()
 
 ## AST Output
 
-The AST mirrors the full structure of the [`sqlparser` Rust crate](https://docs.rs/sqlparser), including source position `span` fields for every token. The example below omits spans for readability.
+The AST mirrors the [`sqlparser` Rust crate](https://docs.rs/sqlparser/0.64.0/sqlparser/ast/). Its shape can change between parser versions. If you store ASTs, keep the original SQL so you can reparse it after an upgrade. The example below omits source spans and some optional fields for readability.
 
 ```elixir
 sql = """
@@ -233,7 +233,7 @@ Returns:
         "Expressions": [
           {
             "expr": { "Identifier": { "value": "order_count", "quote_style": null } },
-            "options": { "asc": false, "nulls_first": null },
+            "options": { "sort": "Desc", "nulls_first": null },
             "with_fill": null
           }
         ]

@@ -1,0 +1,3 @@
+kind: Changed
+body: Upgraded `sqlparser` from 0.61.0 to 0.64.0. AST maps now use `options.sort` instead of `options.asc` for ordering. Reparse stored SQL before passing older ASTs to `to_sql/2`.
+time: 2026-12-14T23:09:29.377968-03:00
