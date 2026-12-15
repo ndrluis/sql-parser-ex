@@ -41,8 +41,8 @@ defmodule SqlParserEx.MixProject do
 
   defp deps do
     [
-      {:rustler, "~> 0.37", optional: true},
-      {:rustler_precompiled, "~> 0.8"},
+      {:rustler, "~> 0.38", optional: true},
+      {:rustler_precompiled, "~> 0.10.1"},
       {:jason, "~> 1.4"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},

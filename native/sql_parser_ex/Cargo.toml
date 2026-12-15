@@ -13,9 +13,9 @@ nif_version_2_15 = ["rustler/nif_version_2_15"]
 nif_version_2_16 = ["rustler/nif_version_2_16", "nif_version_2_15"]
 
 [dependencies]
-rustler = { version = "0.37", features = ["derive"] }
+rustler = "0.39"
 sqlparser = { version = "0.64.0", features = ["serde", "visitor"] }
-serde_json = "1.0"
+serde_json = "1.0.157"
 
 [profile.release]
 lto = true
