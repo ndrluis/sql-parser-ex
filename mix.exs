@@ -8,16 +8,19 @@ defmodule SqlParserEx.MixProject do
     [
       app: :sql_parser_ex,
       version: @version,
-      elixir: "~> 1.16",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       description:
         "Elixir NIF wrapper for the sqlparser Rust crate — parse and reconstruct SQL across multiple dialects",
       deps: deps(),
       package: package(),
       docs: docs(),
-      aliases: aliases(),
-      preferred_cli_env: [ci: :test]
+      aliases: aliases()
     ]
+  end
+
+  def cli do
+    [preferred_envs: [ci: :test]]
   end
 
   def application do
