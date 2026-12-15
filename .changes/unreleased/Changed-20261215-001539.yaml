@@ -1,0 +1,3 @@
+kind: Changed
+body: Raised the minimum Elixir version from 1.16 to 1.18. Added Elixir 1.20 support on Erlang/OTP 28 and 29 and dropped CI coverage for OTP 26.
+time: 2026-12-15T00:15:39.587573-03:00

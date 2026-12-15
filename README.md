@@ -4,6 +4,14 @@ An Elixir library wrapping the Apache DataFusion SQL parser ([`sqlparser` Rust c
 
 ## Installation
 
+Requires Elixir 1.18 or later in the 1.x series. CI tests the following combinations:
+
+| Elixir | Erlang/OTP |
+|--------|------------|
+| 1.18 | 27 |
+| 1.19 | 28 |
+| 1.20 | 28, 29 |
+
 ```elixir
 def deps do
   [
